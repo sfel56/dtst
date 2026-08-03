@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>堆糖搜图 · 发现美好图片</title>
+  <meta name="description" content="堆糖搜图 - 基于妖狐数据 API 的简洁图片搜索工具">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖼️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#">
+        <span class="brand-mark">D</span>
+        <span class="brand-name">堆糖搜图</span>
+      </a>
+      <span class="brand-sub">基于妖狐数据 API</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">发现美好的堆糖图片</h1>
+        <p class="hero-desc">输入关键词，快速搜索高清图片</p>
+        <form class="search-box" id="searchForm">
+          <input id="searchInput" type="text" placeholder="输入关键词，例如：猫、风景、动漫、美食…" autocomplete="off" maxlength="50">
+          <button type="submit" id="searchBtn">搜索</button>
+        </form>
+        <div class="hot-tags" id="hotTags">
+          <span class="hot-label">热门搜索</span>
+          <button type="button" class="tag" data-tag="猫">猫</button>
+          <button type="button" class="tag" data-tag="风景">风景</button>
+          <button type="button" class="tag" data-tag="动漫">动漫</button>
+          <button type="button" class="tag" data-tag="美食">美食</button>
+          <button type="button" class="tag" data-tag="古风">古风</button>
+          <button type="button" class="tag" data-tag="壁纸">壁纸</button>
+          <button type="button" class="tag" data-tag="头像">头像</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section">
+      <div class="container">
+        <div class="gallery-meta">
+          <span id="resultInfo" class="result-info">输入关键词开始搜索</span>
+          <div class="gallery-controls">
+            <label class="num-label">
+              每页
+              <select id="numSelect">
+                <option value="8">8</option>
+                <option value="15" selected>15</option>
+                <option value="23">23</option>
+              </select>
+            </label>
+            <button type="button" id="randomBtn" class="btn-random">🎲 随机一张</button>
+          </div>
+        </div>
+        <div id="gallery" class="gallery"></div>
+        <div id="loading" class="state-box hidden">
+          <span class="spinner"></span>
+          <span>正在搜索，请稍候…</span>
+        </div>
+        <div id="error" class="state-box state-error hidden"></div>
+        <div id="empty" class="state-box hidden">没有找到相关图片，换个关键词试试吧</div>
+        <div class="pagination" id="pagination">
+          <button type="button" id="prevBtn" class="page-btn">上一页</button>
+          <span id="pageInfo" class="page-info"></span>
+          <button type="button" id="nextBtn" class="page-btn">下一页</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>堆糖搜图 · 图片来源于堆糖网，版权归原作者所有</span>
+      <span>接口由妖狐数据开放 API 提供</span>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+    <figure class="lightbox-body">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox-info" id="lightboxInfo"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
